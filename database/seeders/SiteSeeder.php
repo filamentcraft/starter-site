@@ -30,7 +30,7 @@ class SiteSeeder extends Seeder
         SiteImages::register($site);
 
         foreach ($blueprint->pages() as $page) {
-            $this->describe($site, app($page));
+            $this->describe($site, $page);
         }
     }
 

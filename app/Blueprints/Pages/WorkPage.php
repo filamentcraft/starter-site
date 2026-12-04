@@ -7,7 +7,6 @@ namespace App\Blueprints\Pages;
 use App\Blueprints\NorthbaySite;
 use FilamentCraft\Sections\Builtin\CtaSection;
 use FilamentCraft\Sections\Builtin\PortfolioSection;
-use FilamentCraft\Sections\Builtin\RichTextSection;
 
 final class WorkPage extends Page
 {
@@ -29,20 +28,10 @@ final class WorkPage extends Page
     public function sections(): array
     {
         return [
-            $this->section(RichTextSection::class, [
-                'eyebrow' => '',
-                'title' => 'Recent work',
-                'body' => '<p>A selection of jobs from the last two years. Most of our work comes from people who have seen a neighbour’s kitchen or a friend’s stair, so we photograph everything before we leave. Ask and we can usually arrange a visit to a finished job near you.</p>',
-                'layout' => 'article',
-                'width' => 'md',
-                'align' => 'start',
-                'surface' => false,
-            ]),
-
             $this->section(PortfolioSection::class, [
                 'eyebrow' => '',
-                'title' => '',
-                'intro' => '',
+                'title' => 'Recent work',
+                'intro' => 'A selection of jobs from the last two years. Most of our work comes from people who have seen a neighbour’s kitchen or a friend’s stair, so we photograph everything before we leave. Ask and we can usually arrange a visit to a finished job near you.',
                 'layout' => 'grid',
                 'columns' => '2',
                 'show_categories' => true,

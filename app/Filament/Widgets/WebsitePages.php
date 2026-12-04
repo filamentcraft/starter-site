@@ -25,6 +25,7 @@ class WebsitePages extends TableWidget
             ->description('Open a page in the visual editor, or see it the way visitors do.')
             ->query(fn () => Template::query()
                 ->forSite(Site::query()->live()->value('id') ?? 0)
+                ->notVariant()
                 ->orderBy('id'))
             ->columns([
                 TextColumn::make('name')

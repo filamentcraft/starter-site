@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Filament\Widgets\WebsiteOverview;
 use App\Filament\Widgets\WebsitePages;
 use App\Models\User;
+use FilamentCraft\Enums\SubmissionType;
 use FilamentCraft\Models\Site;
+use FilamentCraft\Models\Submission;
 use FilamentCraft\Models\Template;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -41,4 +44,18 @@ it('lists every website page on the dashboard', function (): void {
     Livewire::test(WebsitePages::class)
         ->assertCanSeeTableRecords(Template::query()->get())
         ->assertSee('/services');
+});
+
+it('counts unread messages and live pages on the dashboard', function (): void {
+    $this->actingAs(User::query()->where('email', 'admin@example.com')->sole());
+
+    Submission::query()->create([
+        'site_id' => Site::query()->sole()->getKey(),
+        'section_id' => 'survey',
+        'type' => SubmissionType::Form,
+        'payload' => ['name' => 'Ewan', 'email' => 'ewan@example.com'],
+    ]);
+
+    Livewire::test(WebsiteOverview::class)
+        ->assertSeeInOrder(['New messages', '1', 'Live pages', '5', 'Unpublished changes', '0']);
 });

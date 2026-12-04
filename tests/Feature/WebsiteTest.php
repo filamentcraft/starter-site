@@ -50,3 +50,17 @@ it('gives every page a meta description', function (): void {
     $this->get('/services')
         ->assertSee('<meta name="description" content="What Northbay Joinery makes', escape: false);
 });
+
+it('asks for the survey details on the contact page', function (): void {
+    $this->get('/contact')
+        ->assertOk()
+        ->assertSee('What are we making?')
+        ->assertSee('Rough budget')
+        ->assertSee('Photos of the room');
+});
+
+it('links the workshop phone and email in the footer', function (): void {
+    $this->get('/')
+        ->assertSee('href="tel:+441315550192"', escape: false)
+        ->assertSee('href="mailto:workshop@northbayjoinery.example"', escape: false);
+});

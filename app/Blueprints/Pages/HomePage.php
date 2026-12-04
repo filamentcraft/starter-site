@@ -48,16 +48,13 @@ final class HomePage extends Page
                 'cta_secondary_url' => '/work',
                 'supporting_text' => 'Surveys are free within 40 miles of Edinburgh.',
                 'bg_image' => $this->image('workshop-bench'),
-                'media_mode' => 'background',
-                'layout' => 'spotlight',
                 'content_align' => 'start',
-                'surface_style' => 'none',
-                'shape' => 'clean',
+                ...$this->look->hero(),
             ], $this->blocks('proof', [
                 ['value' => '6', 'label' => 'Joiners, no subcontractors'],
-                ['value' => '12–16 wk', 'label' => 'From drawings to fitting'],
-                ['value' => '10 yr', 'label' => 'Guarantee on every joint'],
-            ]), scheme: NorthbaySite::INK),
+                ['value' => '12–16', 'label' => 'Weeks from drawings to fitting'],
+                ['value' => '10', 'label' => 'Year guarantee on every joint'],
+            ]), scheme: $this->look->heroScheme()),
 
             $this->section(ShowcaseSection::class, [
                 'eyebrow' => '',
@@ -65,7 +62,7 @@ final class HomePage extends Page
                 'intro' => 'Staying narrow is how six people keep the quality where it is. If your job is not on this list, we will tell you who to call.',
                 'first_media_side' => 'end',
                 'density' => 'airy',
-                'shape' => 'layered',
+                'shape' => $this->look->sectionShape(),
             ], $this->blocks('row', [
                 [
                     'eyebrow' => 'Kitchens',
@@ -104,6 +101,7 @@ final class HomePage extends Page
                 'style' => 'steps',
                 'marker' => 'number',
                 'align' => 'start',
+                'shape' => $this->look->sectionShape(),
             ], $this->blocks('step', [
                 ['title' => 'Survey', 'description' => 'We measure the room, check walls and floors for level, and talk through how you use the space. Free within 40 miles.'],
                 ['title' => 'Drawings and a fixed price', 'description' => 'Scaled drawings, a timber sample and one price that does not move unless you change the design.'],
@@ -115,10 +113,8 @@ final class HomePage extends Page
                 'eyebrow' => '',
                 'title' => 'From the bench this year.',
                 'intro' => '',
-                'layout' => 'masonry',
-                'ratio' => 'adapt',
-                'captions' => 'overlay',
                 'align' => 'start',
+                ...$this->look->gallery(),
             ], $this->blocks('image', [
                 ['image' => $this->image('stair-spiral'), 'caption' => 'Walnut spiral, Stockbridge'],
                 ['image' => $this->image('plane-shavings'), 'caption' => 'Flattening a tabletop by hand'],
@@ -134,6 +130,7 @@ final class HomePage extends Page
                 'intro' => '',
                 'layout' => 'featured',
                 'align' => 'start',
+                'shape' => $this->look->sectionShape(),
             ], $this->blocks('quote', [
                 ['quote' => 'They spent a whole morning measuring a wall I thought was straight. It was not, and the shelves fit it anyway. Four years on, nothing has moved.', 'name' => 'Callum Reid', 'role' => 'Library wall, Marchmont'],
                 ['quote' => 'The price we were given at the drawing stage was the price we paid. That has never happened to us with a builder.', 'name' => 'Imran Siddiqui', 'role' => 'Kitchen, Trinity'],
@@ -147,8 +144,8 @@ final class HomePage extends Page
                 'note' => 'Currently booking fittings from February.',
                 'label' => 'Start with a survey',
                 'url' => '/contact',
-                'layout' => 'split',
-                'align' => 'start',
+                'layout' => $this->look->ctaLayout(),
+                'align' => $this->look->ctaAlign(),
                 'shape' => 'clean',
             ], scheme: NorthbaySite::CHALK),
         ];

@@ -76,7 +76,7 @@ final class ServicesPage extends Page
             ], $this->blocks('plan', [
                 [
                     'name' => 'Built-ins',
-                    'price' => '£3.5k',
+                    'price' => '£3k',
                     'period' => 'and up',
                     'description' => 'An alcove pair, a window seat or a single wardrobe wall.',
                     'features' => "Scribed to the room\nPainted or oiled finish\nTwo to three weeks on the bench",

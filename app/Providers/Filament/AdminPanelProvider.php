@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Themes\NorthbayPreset;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -54,6 +55,8 @@ class AdminPanelProvider extends PanelProvider
                 FilamentCraftPlugin::make()
                     ->singleSite()
                     ->navigationGroup('Website')
+                    ->withoutBuiltinThemePresets()
+                    ->themePresets([NorthbayPreset::class])
             )
             ->navigationItems([
                 NavigationItem::make('View website')
